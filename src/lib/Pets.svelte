@@ -1,13 +1,25 @@
 <script lang="ts">
+  import type { Component } from "svelte";
+  import AsciiEditorThumb from "./thumbs/AsciiEditorThumb.svelte";
+
   type Pet = {
     title: string;
     text: string;
     url: string;
     date: string | null;
     image?: string;
+    // A live thumbnail used instead of a static image.
+    thumb?: Component;
   };
 
   const petsData: Pet[] = [
+    {
+      url: "https://pavellaptev.me/ascii-editor/",
+      title: "ASCII art editor",
+      text: "A layered ASCII art editor with a pressure-sensitive brush, text layers and perspective transforms.",
+      date: "13.08.2026",
+      thumb: AsciiEditorThumb
+    },
     {
       url: "https://gitbutlerapp.github.io/but-head/",
       title: "But Head",
@@ -127,7 +139,9 @@
         rel="noopener noreferrer"
         class="link-card"
       >
-        {#if pet.image}
+        {#if pet.thumb}
+          <pet.thumb />
+        {:else if pet.image}
           <img src={pet.image} alt={pet.title} class="card-image" />
         {/if}
         <h3 class="card-title">{pet.title}</h3>
