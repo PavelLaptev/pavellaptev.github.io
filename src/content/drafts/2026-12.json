@@ -1,0 +1,43 @@
+{
+  "slug": "2026-09",
+  "number": 8,
+  "title": "LLM-Readable Systems, Modern CSS, and Under-the-Hood Reads",
+  "date": "2026-09-01",
+  "description": "Design systems agents can read, CSS that replaces JavaScript, and a few deep dives into how tools and teams actually work.",
+  "sections": [
+    {
+      "links": [
+        {
+          "title": "",
+          "url": "https://katagami.kevinliu.studio/",
+          "image": "",
+          "description": ""
+        },
+        {
+          "title": "",
+          "url": "https://tympanus.net/codrops/2026/11/17/cloth-posters-webgpu/",
+          "image": "",
+          "description": ""
+        },
+        {
+          "title": "",
+          "url": "https://tympanus.net/codrops/2026/12/01/borges-archive-films-ai-agent/",
+          "image": "",
+          "description": ""
+        },
+        {
+          "title": "",
+          "url": "https://ui-sdk.dev/",
+          "image": "",
+          "description": ""
+        },
+        {
+          "title": "",
+          "url": "https://en.wikipedia.org/wiki/Names_for_the_number_0_in_English",
+          "image": "",
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
