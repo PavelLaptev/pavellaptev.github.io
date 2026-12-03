@@ -10,13 +10,44 @@
     runs: number;
     runsShort: string;
   };
+
+  // Display order by plugin name. plugins.json is regenerated sorted by
+  // installs, so the order lives here. Unlisted plugins go to the end.
+  const ORDER = [
+    "Tokens Bruecke",
+    "Warp It",
+    "Image Editor",
+    "JSON to Figma",
+    "Image Compressor — WEBP, JPG, PNG",
+    "HLFTN",
+    "DETACH THEM ALL!",
+    "Variants Randomizer",
+    "ICONS SQUEEZE MACHINE",
+    "SVG to Image",
+    "Auto Layout Styles",
+    "Layer Names Transfom",
+    "Umarm: Frame & section padding",
+    "FigClaw",
+    "Timers",
+    "SVG Hell Yeah!",
+    "StilTausch ✷ Swap styles with variables",
+  ];
+
+  const rank = (p: Plugin) => {
+    const i = ORDER.indexOf(p.name);
+    return i === -1 ? ORDER.length : i;
+  };
+
+  const plugins = [...(pluginsData as Plugin[])].sort(
+    (a, b) => rank(a) - rank(b),
+  );
 </script>
 
 <section class="section">
   <h2 class="section-title">Figma plugins</h2>
 
   <div class="section-grid">
-    {#each pluginsData as plugin}
+    {#each plugins as plugin}
       <a
         href={plugin.url}
         target="_blank"
