@@ -1,6 +1,23 @@
 import yaml from "js-yaml";
 import { marked } from "marked";
 
+// Links to other sites open in a new tab; links within this site don't.
+const isExternal = (href: string) =>
+  /^https?:\/\//i.test(href) && !/^https?:\/\/(www\.)?pavellaptev\.me(\/|$)/i.test(href);
+
+const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+marked.use({
+  renderer: {
+    link({ href, title, tokens }) {
+      const text = this.parser.parseInline(tokens);
+      const titleAttr = title ? ` title="${attr(title)}"` : "";
+      const target = isExternal(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `<a href="${attr(href)}"${titleAttr}${target}>${text}</a>`;
+    }
+  }
+});
+
 // --- Frontmatter parser (browser-safe replacement for gray-matter) ---
 function parseFrontmatter(raw: string): {
   data: Record<string, any>;
