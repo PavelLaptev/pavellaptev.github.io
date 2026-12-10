@@ -3,9 +3,11 @@
   import Home from "./lib/Home.svelte";
   import DigestPage from "./lib/DigestPage.svelte";
   import ArticlePage from "./lib/ArticlePage.svelte";
+  import RedesignHome from "./lib/redesign/RedesignHome.svelte";
 
   const routes = {
     "/": Home,
+    "/new": RedesignHome,
     "/digest/:slug": DigestPage,
     "/articles/:slug": ArticlePage
   };
