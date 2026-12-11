@@ -412,6 +412,9 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
   // starts and falls straight back under gravity with a small bounce, and
   // lags a little behind the spin. Afterwards it still wobbles when the head
   // turns toward the cursor, and hops on every quack.
+  // capBase sits at the hinge, turned so its up is the cap's own axis; capRig
+  // spins, tips and lifts inside it
+  const capBase = new THREE.Group();
   const capRig = new THREE.Group();
   let capRigged = false;
   let capLiftMax = 0; // model units, set from the cap's size
@@ -445,12 +448,12 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
   const CAP_TIP_NOD = 0.9; // rad/s, the head nods with it
   const CAP_TURN_KEY = "duckCapTurn";
   let capMesh: THREE.Mesh | null = null;
-  let capTurn = Number(localStorage.getItem(CAP_TURN_KEY)) || 0; // about the rig's up
+  let capTurn = Number(localStorage.getItem(CAP_TURN_KEY)) || 0; // about the cap's own axis
   let capTurnV = 0;
   let capSpinSign = 1; // turning the rig +y moves the near side right on screen (or left)
   let capRadius = 0; // world units, for how far a drag turns it
   let capTip = 0, capTipV = 0;
-  const capTipAxis = new THREE.Vector3(0, 0, 1); // the head's side axis, in the rig parent's space
+  const capTipAxis = new THREE.Vector3(0, 0, 1); // the head's side axis, in capBase's space
   const _qTip = new THREE.Quaternion();
   let capHeld = false;
   function saveCapTurn() {
@@ -607,6 +610,65 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
     return n ? sum.divideScalar(n) : null;
   }
 
+  // The cap's own axis, in world space: the normal of the plane its rim and
+  // brim sit in (fitted to its lowest vertices). The cap is tilted to follow
+  // the slope of the head, so spinning it about the world's vertical would
+  // lift one side off the head and sink the other into it.
+  function capAxis(cap: THREE.Mesh) {
+    const pos = cap.geometry.attributes.position;
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i < pos.count; i++) {
+      pts.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(cap.matrixWorld));
+    }
+    const n = new THREE.Vector3(0, 1, 0);
+    const c = new THREE.Vector3();
+    const d = new THREE.Vector3();
+    // the low band is measured along the current guess, so refine a few times
+    for (let pass = 0; pass < 4; pass++) {
+      let lo = Infinity, hi = -Infinity;
+      for (const p of pts) {
+        const h = p.dot(n);
+        lo = Math.min(lo, h);
+        hi = Math.max(hi, h);
+      }
+      const cut = lo + (hi - lo) * 0.2;
+      const band = pts.filter((p) => p.dot(n) <= cut);
+      if (band.length < 3) return null;
+      c.set(0, 0, 0);
+      for (const p of band) c.add(p);
+      c.divideScalar(band.length);
+      // covariance; the plane's normal is its smallest eigenvector, found as
+      // the largest one of (trace - covariance) by power iteration
+      let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0;
+      for (const p of band) {
+        d.subVectors(p, c);
+        xx += d.x * d.x; xy += d.x * d.y; xz += d.x * d.z;
+        yy += d.y * d.y; yz += d.y * d.z; zz += d.z * d.z;
+      }
+      const t = xx + yy + zz;
+      const m = new THREE.Matrix3().set(t - xx, -xy, -xz, -xy, t - yy, -yz, -xz, -yz, t - zz);
+      for (let i = 0; i < 64; i++) n.applyMatrix3(m).normalize();
+      if (n.y < 0) n.negate();
+    }
+    // the top of the dome along that axis, and the point under it on the rim's plane
+    let hi = -Infinity, lo = Infinity;
+    for (const p of pts) {
+      hi = Math.max(hi, p.dot(n));
+      lo = Math.min(lo, p.dot(n));
+    }
+    const top = new THREE.Vector3();
+    let k = 0;
+    for (const p of pts) {
+      if (p.dot(n) >= hi - (hi - lo) * 0.08) {
+        top.add(p);
+        k++;
+      }
+    }
+    top.divideScalar(k);
+    const hinge = top.clone().addScaledVector(n, -top.clone().sub(c).dot(n));
+    return { axis: n, hinge };
+  }
+
   // -------------------------------------------------------------------------
   // load the duck
   // -------------------------------------------------------------------------
@@ -734,10 +796,21 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
       hinge.y = capBox.min.y;
       const top = domeTop(cap as THREE.Mesh, capBox);
       if (top) hinge.set(top.x, capBox.min.y, top.z);
-      cap.parent.add(capRig);
-      capRig.position.copy(cap.parent.worldToLocal(hinge.clone()));
-      capRest.copy(capRig.position);
-      capRig.updateMatrixWorld(true);
+      const axis = new THREE.Vector3(0, 1, 0);
+      const fit = capAxis(cap as THREE.Mesh);
+      if (fit) {
+        hinge.copy(fit.hinge);
+        axis.copy(fit.axis);
+      }
+      const parent = cap.parent;
+      parent.add(capBase);
+      capBase.position.copy(parent.worldToLocal(hinge.clone()));
+      // turn the base so its up is the cap's axis
+      const axisLocal = parent.worldToLocal(hinge.clone().add(axis)).sub(capBase.position).normalize();
+      capBase.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axisLocal);
+      capBase.add(capRig);
+      capRest.set(0, 0, 0);
+      capBase.updateMatrixWorld(true);
       capRig.attach(cap);
       // lift in the rig's own units (the model's scale differs from the world's)
       const s = capRig.getWorldScale(new THREE.Vector3()).y || 1;
@@ -745,12 +818,10 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
       capRigged = true;
       capMesh = cap as THREE.Mesh;
       capRadius = Math.max(capBox.max.x - capBox.min.x, capBox.max.z - capBox.min.z) / 2;
-      const parent = capRig.parent!;
-      capSpinSign = new THREE.Vector3(0, 1, 0).transformDirection(parent.matrixWorld).y >= 0 ? 1 : -1;
-      // the head's side axis (up x forward) as a direction in the parent's space
-      const side = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), headForward).normalize();
-      const o = parent.worldToLocal(hinge.clone());
-      capTipAxis.copy(parent.worldToLocal(hinge.clone().add(side))).sub(o).normalize();
+      capSpinSign = new THREE.Vector3(0, 1, 0).transformDirection(capBase.matrixWorld).y >= 0 ? 1 : -1;
+      // the head's side axis (axis x forward) as a direction in the base's space
+      const side = new THREE.Vector3().crossVectors(axis, headForward).normalize();
+      capTipAxis.copy(capBase.worldToLocal(hinge.clone().add(side))).normalize();
 
       // where the cap's rim is in the head mesh's own space (for capUncover)
       const head = headMeshes[0];
