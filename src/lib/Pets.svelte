@@ -63,7 +63,7 @@
       image: "/assets/pets/figma-plugin-boilerplate-svelte.webp"
     },
     {
-      url: "https://pavellaptev.github.io/squircle-houdini-css/",
+      url: "https://pavellaptev.me/css-houdini-squircle/",
       title: "Squircle Houdini CSS module",
       text: "A lightweight CSS module for cubic-bezier squircles.",
       date: "15.4.2021",
