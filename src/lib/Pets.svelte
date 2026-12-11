@@ -84,7 +84,7 @@
       image: "/assets/pets/context-cursor.webp"
     },
     {
-      url: "https://pavellaptev.github.io/warp-svg/",
+      url: "https://pavellaptev.me/warp-svg/",
       title: "Warp SVG Online!",
       text: "A simple online tool that allows you to warp, bend, and distort SVG files.",
       date: "15.10.2020",
