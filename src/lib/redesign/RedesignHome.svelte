@@ -3,11 +3,13 @@
   // (Figma: pl-website-26, "MacBook Pro 14' - 4"). Lives at #/new until it
   // replaces the current home page.
   import Intro from "./Intro.svelte";
+  import FigmaPlugins from "./FigmaPlugins.svelte";
 </script>
 
 <div class="redesign">
   <main>
     <Intro />
+    <FigmaPlugins />
   </main>
 </div>
 
@@ -40,6 +42,8 @@
     background: var(--r-bg);
     color: var(--r-text);
     padding: 118px 24px 120px;
+    /* the plugin pile spreads out past the column on hover */
+    overflow-x: clip;
   }
 
   main {
