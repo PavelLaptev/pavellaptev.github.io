@@ -435,6 +435,36 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
   let capTilt = 0, capTiltV = 0;
   let headYaw = 0, headYawV = 0;
 
+  // Hands on the cap: drag it sideways to spin it about the crown (it keeps
+  // going for a moment after you let go, and stays where it stops; that is
+  // remembered), or tap it and the duck tips it: the brim dips, it lifts a
+  // touch, and the head nods.
+  const CAP_SPIN_FRICTION = 3; // per s: a flick's speed falls by e in ~0.33 s
+  const CAP_TIP = { k: 90, c: 9, kick: 3 }; // spring; kick in rad/s, dips ~11°
+  const CAP_TIP_HOP = 3; // a small lift as it's tipped
+  const CAP_TIP_NOD = 0.9; // rad/s, the head nods with it
+  const CAP_TURN_KEY = "duckCapTurn";
+  let capMesh: THREE.Mesh | null = null;
+  let capTurn = Number(localStorage.getItem(CAP_TURN_KEY)) || 0; // about the rig's up
+  let capTurnV = 0;
+  let capSpinSign = 1; // turning the rig +y moves the near side right on screen (or left)
+  let capRadius = 0; // world units, for how far a drag turns it
+  let capTip = 0, capTipV = 0;
+  const capTipAxis = new THREE.Vector3(0, 0, 1); // the head's side axis, in the rig parent's space
+  const _qTip = new THREE.Quaternion();
+  let capHeld = false;
+  function saveCapTurn() {
+    capTurn = THREE.MathUtils.euclideanModulo(capTurn + Math.PI, Math.PI * 2) - Math.PI;
+    localStorage.setItem(CAP_TURN_KEY, capTurn.toFixed(3));
+  }
+  function tipCap() {
+    capTipV += CAP_TIP.kick;
+    if (!introSkip) {
+      capLiftV += capLiftMax * CAP_TIP_HOP;
+      recoilV -= CAP_TIP_NOD;
+    }
+  }
+
   function updateCap(dt: number, first: boolean) {
     if (!capRigged) return;
     if (first) {
@@ -449,7 +479,7 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
     // the head's turn about the vertical: the entrance spin plus the neck
     // turning toward the cursor (that one only a little, so following the
     // cursor barely sways the cap)
-    const yaw = introYaw + CAP_FOLLOW_SWAY * _yawEuler.setFromQuaternion(pivot.quaternion, "YXZ").y;
+    const yaw = introYaw + (introSkip ? 0 : CAP_FOLLOW_SWAY) * _yawEuler.setFromQuaternion(pivot.quaternion, "YXZ").y;
     const v = (yaw - headYaw) / dt;
     const acc = (v - headYawV) / dt;
     headYaw = yaw;
@@ -470,7 +500,20 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
     const tiltGoal = THREE.MathUtils.clamp((-capLiftV / (capLiftMax || 1)) * 0.012, -0.15, 0.15);
     capTiltV += (CAP_TILT.k * (tiltGoal - capTilt) - CAP_TILT.c * capTiltV) * dt;
     capTilt += capTiltV * dt;
-    capRig.rotation.set(0, capYaw, capTilt);
+    // a flick keeps it spinning until friction stops it
+    if (!capHeld && capTurnV !== 0) {
+      capTurn += capTurnV * dt;
+      capTurnV *= Math.exp(-CAP_SPIN_FRICTION * dt);
+      if (Math.abs(capTurnV) < 0.05) {
+        capTurnV = 0;
+        saveCapTurn();
+      }
+    }
+    capTipV += (-CAP_TIP.k * capTip - CAP_TIP.c * capTipV) * dt;
+    capTip += capTipV * dt;
+    capRig.rotation.set(0, capTurn + capYaw, capTilt);
+    // the tip turns about the head's side axis, whichever way the cap faces
+    if (capTip !== 0) capRig.quaternion.premultiply(_qTip.setFromAxisAngle(capTipAxis, capTip));
     capRig.position.copy(capRest).y += capLift;
     // in step with the gap that opens: a small hop only lightens it a little
     capUncover.uCapLift.value = THREE.MathUtils.clamp(capLift / (capLiftMax || 1), 0, 1);
@@ -542,7 +585,7 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
       }
     }
     updateReact(dt);
-    if (!introSkip) updateCap(dt, first);
+    updateCap(dt, first && !introSkip);
   }
 
   // The top of the cap's dome (where a cap's button sits): the middle (x, z)
@@ -700,6 +743,14 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
       const s = capRig.getWorldScale(new THREE.Vector3()).y || 1;
       capLiftMax = ((capBox.max.y - capBox.min.y) * 0.25) / s;
       capRigged = true;
+      capMesh = cap as THREE.Mesh;
+      capRadius = Math.max(capBox.max.x - capBox.min.x, capBox.max.z - capBox.min.z) / 2;
+      const parent = capRig.parent!;
+      capSpinSign = new THREE.Vector3(0, 1, 0).transformDirection(parent.matrixWorld).y >= 0 ? 1 : -1;
+      // the head's side axis (up x forward) as a direction in the parent's space
+      const side = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), headForward).normalize();
+      const o = parent.worldToLocal(hinge.clone());
+      capTipAxis.copy(parent.worldToLocal(hinge.clone().add(side))).sub(o).normalize();
 
       // where the cap's rim is in the head mesh's own space (for capUncover)
       const head = headMeshes[0];
@@ -1188,11 +1239,83 @@ export function mountDuck(canvas: HTMLCanvasElement, opts: DuckOptions = {}): ()
   const clickRay = new THREE.Raycaster();
   const clickNdc = new THREE.Vector2();
   let downAt: [number, number] | null = null;
+
+  // A press that starts on the cap takes the cap, not the whole head: this
+  // runs in the capture phase, ahead of OrbitControls' own pointerdown.
+  const onCap = (e: PointerEvent) => {
+    if (!capMesh) return false;
+    clickRay.setFromCamera(toNdc(e.clientX, e.clientY, clickNdc), camera);
+    // just the cap: it sits on top, and the skinned head is slow to test
+    return clickRay.intersectObject(capMesh, false).length > 0;
+  };
+  let capDrag: { x0: number; y0: number; x: number; t: number; pxPerRad: number; moved: boolean } | null = null;
+  const _p0 = new THREE.Vector3();
+  const _p1 = new THREE.Vector3();
+  function capPxPerRad() {
+    // how many pixels the cap's near side moves per radian of turn
+    capRig.getWorldPosition(_p0);
+    _p1.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(capRadius || 1).add(_p0);
+    _p0.project(camera);
+    _p1.project(camera);
+    const r = canvas.getBoundingClientRect();
+    return Math.max(10, (Math.abs(_p1.x - _p0.x) * r.width) / 2);
+  }
+  listen(
+    canvas,
+    "pointerdown",
+    (e: PointerEvent) => {
+      if (e.button !== 0 || !onCap(e)) return;
+      controls.enabled = false; // OrbitControls ignores this press
+      capHeld = true;
+      capTurnV = 0;
+      capDrag = { x0: e.clientX, y0: e.clientY, x: e.clientX, t: e.timeStamp, pxPerRad: capPxPerRad(), moved: false };
+      canvas.style.cursor = "grabbing";
+      try {
+        canvas.setPointerCapture(e.pointerId); // keep the drag when it leaves the canvas
+      } catch {
+        // no capture (the pointer is already gone): the drag still works on the canvas
+      }
+    },
+    { capture: true }
+  );
+  listen(canvas, "pointermove", (e: PointerEvent) => {
+    if (!capDrag) {
+      // a hand over the cap says it can be grabbed
+      if (e.buttons === 0) canvas.style.cursor = onCap(e) ? "grab" : "";
+      return;
+    }
+    if (!capDrag.moved && Math.hypot(e.clientX - capDrag.x0, e.clientY - capDrag.y0) > 5) capDrag.moved = true;
+    if (!capDrag.moved) return;
+    const dx = e.clientX - capDrag.x;
+    const dt = Math.max(1, e.timeStamp - capDrag.t) / 1000;
+    const turn = (capSpinSign * dx) / capDrag.pxPerRad;
+    capTurn += turn;
+    // smoothed speed, for the flick when it's let go
+    capTurnV = capTurnV * 0.6 + (turn / dt) * 0.4;
+    capDrag.x = e.clientX;
+    capDrag.t = e.timeStamp;
+  });
+  const endCapDrag = (e: PointerEvent) => {
+    if (!capDrag) return false;
+    if (!capDrag.moved) {
+      if (e.type === "pointerup") tipCap();
+    } else if (introSkip || e.timeStamp - capDrag.t > 80) {
+      capTurnV = 0; // held still before letting go: no flick
+    }
+    if (capTurnV === 0) saveCapTurn();
+    capDrag = null;
+    capHeld = false;
+    controls.enabled = true;
+    canvas.style.cursor = onCap(e) ? "grab" : "";
+    return true;
+  };
+  listen(canvas, "pointercancel", endCapDrag);
   listen(canvas, "pointerdown", (e: PointerEvent) => {
-    downAt = [e.clientX, e.clientY];
+    downAt = capDrag ? null : [e.clientX, e.clientY];
     warmUpQuack();
   });
   listen(canvas, "pointerup", (e: PointerEvent) => {
+    if (endCapDrag(e)) return; // the cap took it: no quack
     if (!downAt || !duckRoot) return;
     const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
     downAt = null;
