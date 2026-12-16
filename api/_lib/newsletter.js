@@ -22,6 +22,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// The public site: emails load the duck from it and read its RSS feed. Links
+// that run our functions (confirm, unsubscribe) go to wherever this code runs
+// instead, since a preview deployment sits behind Vercel's login and mail
+// apps can't fetch from it.
+export const SITE = "https://pavellaptev.me";
 const LINK_DAYS = 7; // how long a confirmation link works
 
 export const configured = () =>
@@ -162,15 +167,15 @@ Not you? Just ignore this. Nothing happens unless you click.`;
   return { subject: "One click and you're in", html, text };
 }
 
-/** `latest`: { label, url } of the newest digest issue, or null */
-export function welcomeEmail(site, email, latest) {
-  const unsub = `${site}/api/unsubscribe?t=${makeToken(email, "unsubscribe")}`;
+/** `api`: the origin our functions run on; `latest`: { label, url } of the newest digest issue, or null */
+export function welcomeEmail(api, email, latest) {
+  const unsub = `${api}/api/unsubscribe?t=${makeToken(email, "unsubscribe")}`;
   const li = `margin:0 0 8px;font:15px/1.6 ${FONT};color:#222`;
   const latestHtml = latest
     ? `<p style="${P}">While you wait for the next issue, here's the latest one: <a href="${esc(latest.url)}" style="color:#222">${esc(latest.label)}</a>.</p>`
     : "";
   const html = layout(
-    `<img src="${esc(site)}/assets/email/duck.png" width="240" alt="A duck waddling in to say hi" style="display:block;width:240px;max-width:100%;height:auto;margin:0 0 24px;border:0">
+    `<img src="${SITE}/assets/email/duck.png" width="240" alt="A duck waddling in to say hi" style="display:block;width:240px;max-width:100%;height:auto;margin:0 0 24px;border:0">
 <p style="${P}">Thanks for subscribing! Here's what you'll get:</p>
 <ul style="margin:0 0 16px;padding-left:20px">
 <li style="${li}"><strong>The digest, once a month:</strong> a handful of links I thought were worth keeping, like design engineering, tools, CSS tricks and odd corners of the web.</li>
@@ -180,7 +185,7 @@ export function welcomeEmail(site, email, latest) {
 ${latestHtml}
 <p style="${P}">And if you ever want to say hi, just reply. It comes straight to me.</p>
 <p style="${P}">Pavel</p>`,
-    `You're getting this because you signed up at <a href="${esc(site)}" style="color:#999">pavellaptev.me</a>. <a href="${esc(unsub)}" style="color:#999">Unsubscribe</a>`
+    `You're getting this because you signed up at <a href="${SITE}" style="color:#999">pavellaptev.me</a>. <a href="${esc(unsub)}" style="color:#999">Unsubscribe</a>`
   );
   const text = `Thanks for subscribing! Here's what you'll get:
 
@@ -204,10 +209,10 @@ Unsubscribe: ${unsub}`;
   };
 }
 
-/** The newest digest issue, read from the site's own RSS feed. */
-export async function latestDigest(site) {
+/** The newest digest issue, read from the site's RSS feed. */
+export async function latestDigest() {
   try {
-    const xml = await (await fetch(`${site}/rss.xml`)).text();
+    const xml = await (await fetch(`${SITE}/rss.xml`)).text();
     for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
       const link = item.match(/<link>([^<]+)<\/link>/)?.[1];
       const no = item.match(/<title>(Digest No\. \d+)/)?.[1];
@@ -220,7 +225,6 @@ export async function latestDigest(site) {
 // ---------------------------------------------------------------------------
 // the small pages the links open
 // ---------------------------------------------------------------------------
-export const SITE = "https://pavellaptev.me";
 export const backLink = `<p><a href="${SITE}">Back to pavellaptev.me</a></p>`;
 
 export function htmlPage(title, body, status = 200) {

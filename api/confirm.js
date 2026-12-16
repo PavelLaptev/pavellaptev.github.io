@@ -50,7 +50,7 @@ export async function POST(request) {
 
   // they're on the list now; a welcome that fails to send isn't worth an error page
   try {
-    await send({ to: email, ...welcomeEmail(origin, email, await latestDigest(origin)) });
+    await send({ to: email, ...welcomeEmail(origin, email, await latestDigest()) });
   } catch (err) {
     console.error("welcome email failed", err);
   }
