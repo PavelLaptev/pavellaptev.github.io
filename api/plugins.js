@@ -1,5 +1,5 @@
 // Cloudflare Workers or Vercel Edge Function to fetch Figma plugins
-export default async function handler(request) {
+export async function GET() {
   const figmaUrl =
     "https://www.figma.com/api/plugins/profile/134689?fuid=987658461863261647";
 

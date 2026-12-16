@@ -1,0 +1,8 @@
+Duck quack (quack_3.mp3) is a trimmed, filtered and level-adjusted excerpt of
+a mallard (Anas platyrhynchos) recording by Jonathon Jongsma (xeno-canto
+XC112828), licensed CC BY-SA 3.0
+(https://creativecommons.org/licenses/by-sa/3.0/). The trimmed clip is shared
+under the same licence.
+
+Source (original in src/):
+  https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC112828.ogg

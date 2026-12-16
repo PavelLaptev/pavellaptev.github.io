@@ -7,6 +7,10 @@
     "api/location.js": {
       "memory": 128,
       "maxDuration": 10
+    },
+    "api/subscribe.js": {
+      "memory": 128,
+      "maxDuration": 10
     }
   },
   "rewrites": [
@@ -17,6 +21,10 @@
     {
       "source": "/api/location",
       "destination": "/api/location.js"
+    },
+    {
+      "source": "/api/subscribe",
+      "destination": "/api/subscribe.js"
     }
   ]
 }
