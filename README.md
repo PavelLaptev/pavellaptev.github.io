@@ -9,7 +9,7 @@ A minimalist personal website built with Svelte 5 showcasing my work as a digita
 - 📱 Fully **responsive** design
 - 🎨 **Minimalist** and clean interface
 - 🔌 Displays **Figma plugins** with real-time stats from Figma API
-- 🌐 Deployed on **GitHub Pages**
+- 🌐 Deployed on **Vercel**
 
 ## Tech Stack
 
@@ -46,7 +46,7 @@ npm run preview
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages via GitHub Actions whenever changes are pushed to the `main` branch.
+The site is deployed to Vercel whenever changes are pushed to the `main` branch. The `api/` folder holds its serverless functions, such as the newsletter sign-up.
 
 ## License
 
