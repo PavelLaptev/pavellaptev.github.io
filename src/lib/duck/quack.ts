@@ -13,8 +13,10 @@ const BASE = "/assets/duck/";
 const SAMPLES = ["sounds/quack_3.mp3"];
 const BASE_PITCH = 450; // Hz, the voice's fundamental before the jump
 const LENGTH = 0.24; // seconds, for a full-size quack
-const VOLUME = 0.35;
-const SAMPLE_VOLUME = 0.9;
+// About −24 LUFS for the recording: a nudge, well under music's level (−14).
+// The made-up quack is turned down by the same amount, so the two still match.
+const VOLUME = 0.12;
+const SAMPLE_VOLUME = 0.3;
 
 let ctx: AudioContext | null = null;
 let master: GainNode;

@@ -179,15 +179,16 @@
     display: inline-block;
     color: inherit;
     text-decoration-line: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.48);
-    text-decoration-thickness: from-font;
+    text-decoration-style: dotted;
+    text-decoration-color: rgba(209, 207, 177, 0.55); /* the beige of the "Link copied!" pill */
+    text-decoration-thickness: 0.06em; /* 2px at 33px: bigger, clearer dots */
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
     transition: text-decoration-color 0.15s ease;
   }
 
   a:hover {
-    text-decoration-color: currentColor;
+    text-decoration-color: #d1cfb1;
   }
 
   /* a point at the floater's centre; the icon and the pill hang off it */

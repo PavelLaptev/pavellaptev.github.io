@@ -6,8 +6,8 @@
   // The canvas reaches this far past the box, so a turned or dragged head
   // isn't clipped (keep it under the gap to the text below).
   const OVERSCAN = 28;
-  // Head size in its box. 1.55 matched the Figma render; this is a bit bigger.
-  const ZOOM = 1.8;
+  // Head size in its box. 1.55 matched the Figma render; this is bigger.
+  const ZOOM = 1.9;
 
   let canvas: HTMLCanvasElement;
   let failed = $state(false);

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // "Some of my most popular Figma plugins": a loose, overlapping pile of
+  // "Some of my Figma plugins": a loose, overlapping pile of
   // plugin icons (Figma: pl-website-26, node 20:756). Hovering one pulls it
   // out of the pile: the others step aside to make room and it shows its
   // name, installs and what it does. The icons lean toward the cursor and
@@ -39,15 +39,16 @@
     pill: [number, number]; // the name pill's centre-x and top, from the icon's centre
   };
 
-  // Positions and tilts from the design. TokensBruecke's description is from
-  // the design; the others are placeholders to check.
+  // Positions and tilts from the design (pl-website-26, "Group 40"), with
+  // TokensBruecke pulled out first. The other descriptions are placeholders
+  // to check.
   const ITEMS: Item[] = [
     {
       id: "1254538877056388290",
       name: "TokensBruecke",
       description: "Convert Figma variables and styles into design-tokens JSON",
       icon: TokensIcon,
-      y: 128.5,
+      y: 127.5,
       tilt: -10,
       pill: [0, 84],
     },
@@ -56,7 +57,7 @@
       name: "Warp",
       description: "Bend text and shapes along curves and waves",
       icon: WarpIcon,
-      y: 173,
+      y: 180,
       tilt: 9.1,
       pill: [4, 62],
     },
@@ -65,7 +66,7 @@
       name: "Image Editor",
       description: "Adjust and filter images without leaving Figma",
       icon: ImageEditorIcon,
-      y: 112.9,
+      y: 123.9,
       tilt: -4.3,
       pill: [12, 89],
     },
@@ -74,7 +75,7 @@
       name: "JSON to Figma",
       description: "Fill your designs with real data from JSON",
       icon: JsonIcon,
-      y: 136.9,
+      y: 153.9,
       tilt: 9.1,
       pill: [9, 87],
     },
@@ -83,7 +84,7 @@
       name: "Image compressor",
       description: "Shrink images on export to WebP, JPG or PNG",
       icon: CompressorIcon,
-      y: 177.8,
+      y: 184.8,
       tilt: -5,
       pill: [16, 81],
     },
@@ -92,7 +93,7 @@
       name: "Detach them all",
       description: "Detach every instance in a selection at once",
       icon: DetachIcon,
-      y: 102.8,
+      y: 109.8,
       tilt: -14.55,
       pill: [9, 87],
     },
@@ -131,29 +132,30 @@
   });
 
   // Row layout: centre-to-centre gaps between neighbours, from the design.
-  const X0 = 62.5; // TokensBruecke's centre, from the column's left edge
-  const GAPS = [82, 74, 95.8, 84.7, 76];
-  const MORE_GAP = 170; // last icon to the pile's centre
-  const MORE_Y = 147.6;
-  const MORE_PILL = 98;
+  const X0 = 50; // the first icon's centre, from the column's left edge: the row hangs a little into the margin
+  const GAPS = [100, 69.9, 99, 85.6, 76];
+  const MORE_GAP = 174; // last icon to the pile's centre
+  const MORE_Y = 154.6;
+  const MORE_PILL = 84;
   // A hovered icon gets this much room on each side, rises to FEATURE_Y and
   // shows its text FEATURE_TEXT below its centre.
-  const FEATURE_GAP = 132;
+  const FEATURE_GAP = 150;
   // a little more on one side where a wide neighbour's pill would still run
-  // into the open icon's text (JSON to Figma's right: "Image compressor")
-  const FEATURE_GAP_RIGHT: Record<number, number> = { 3: 160 };
+  // into the open icon's text (JSON to Figma's right: "Image compressor"),
+  // and the design's wide berth after the first
+  const FEATURE_GAP_RIGHT: Record<number, number> = { 0: 208.5, 3: 180 };
   // and on the left where its own long title would touch the icon before it
-  const FEATURE_GAP_LEFT: Record<number, number> = { 5: 140 };
-  const FEATURE_MORE_GAP = 174;
+  const FEATURE_GAP_LEFT: Record<number, number> = { 5: 160 };
+  const FEATURE_MORE_GAP = 190;
   // the open icon's neighbours slide their pills this far outward, clear of its text
   const NEIGHBOUR_NUDGE = 56;
-  const FEATURE_Y = 128.5;
+  const FEATURE_Y = 127.5;
   const FEATURE_TEXT = 84.5;
   // the extra room on its left is mostly taken from the left (the hovered
   // icon moves a little right, everything before it moves left)
   const LEFT_SHARE = 0.6;
 
-  // TokensBruecke is pulled out when the page loads. Hovering pulls out
+  // The first icon is pulled out when the page loads. Hovering pulls out
   // another, which stays open until the mouse leaves the section; then all
   // of them fold back into the row.
   let featured = $state<number | null>(0);
@@ -384,7 +386,7 @@
   }
 
   // Scale the whole thing down when the window is too narrow for it.
-  const STAGE_W = 840;
+  const STAGE_W = 880;
   const STAGE_H = 312;
   let section: HTMLElement | undefined = $state();
   let scale = $state(1);
@@ -415,7 +417,7 @@
 <svelte:window onpointermove={onWindowMove} onpointerdown={onPointerDown} onscroll={wake} />
 
 <section class="plugins" bind:this={section}>
-  <h2 class="title">Some of my most popular Figma plugins:</h2>
+  <h2 class="title">Some of my Figma plugins:</h2>
 
   <div class="frame" style:height="{STAGE_H * scale}px">
     <div
@@ -542,14 +544,14 @@
 
 <style>
   .plugins {
-    --r-font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-    margin-top: 56px;
+    margin-top: 69px;
     font-family: var(--r-font-ui);
     color: var(--r-text);
   }
 
   .title {
     margin: 0;
+    font-family: var(--r-font-display);
     font-size: 22px;
     font-weight: 400;
     line-height: 1.3;
@@ -557,6 +559,8 @@
 
   .frame {
     position: relative;
+    /* the tallest icons start 45px under the title's top, as in the design */
+    margin-top: -28px;
   }
 
   .stage {
@@ -598,7 +602,7 @@
     /* the lean is sprung in script, so no transition on transform here:
        one would only add lag */
     transition:
-      box-shadow 0.3s ease-out,
+      filter 0.3s ease-out,
       scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     /* a slow bob, out of step from icon to icon, so the row never sits dead still */
     animation: bob var(--bob-d, 3.6s) ease-in-out var(--bob-delay, 0s) infinite alternate;
@@ -623,7 +627,9 @@
 
   .featured .lean {
     scale: 1.04;
-    box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.6);
+    /* a drop shadow follows the icon's own outline, so icons that change
+       shape (squeezed, stretched) don't show a square shadow behind them */
+    filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
   }
 
   .item:focus-visible .lean {
@@ -640,7 +646,7 @@
     pointer-events: none;
     font-size: 14px;
     line-height: 1.3;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.6);
   }
 
   /* Pill under the icon at rest; title, installs and description when
@@ -658,7 +664,7 @@
     pointer-events: none;
     font-size: 14px;
     line-height: 1.3;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.6);
     transform: translate(calc(-50% + var(--dx)), var(--dy));
     translate: var(--push, 0 0); /* rides along with its icon, unsprung by CSS */
     transition: transform var(--move);
@@ -676,8 +682,14 @@
       color 0.3s ease-out;
   }
 
+  /* names read a little brighter; install counts stay dim */
+  .label :global([data-line="1"]),
+  .pill :global([data-line="1"]) {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
   .featured .label :global([data-line="0"]) {
-    font-size: 22px;
+    font-size: 20px;
     color: #fff;
   }
 
@@ -708,7 +720,7 @@
     font-size: 14px;
     line-height: 1.4;
     text-wrap: balance;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.6);
     opacity: 0;
     translate: 0 -6px;
     transition:
