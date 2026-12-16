@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.0902" height="76.2809" viewBox="0 0 29.0902 76.2809" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 1">
+<g id="Union">
+<use xlink:href="#stroke0_0_7" fill="#F5F5F5"/>
+<mask id="stroke1_0_7" fill="white">
+<use xlink:href="#stroke0_0_7"/>
+</mask>
+<path d="M22.6255 32.3219V63.028C22.6255 66.2144 20.7805 68.9692 18.1011 70.2848V76.2809H10.9898V70.2848C8.30989 68.9694 6.46438 66.2147 6.46438 63.028V32.3219H22.6255Z" stroke-width="2.6473" stroke="black" mask="url(#stroke1_0_7)"/>
+</g>
+<path id="Rectangle 89" d="M6.46409 8.08062C6.46409 3.61782 10.0819 0 14.5447 0C19.0075 0 22.6253 3.61781 22.6253 8.08061V38.7869H6.46409V8.08062Z" fill="black"/>
+<rect id="Rectangle 90" y="32.969" width="29.0902" height="5.81804" rx="2.90902" fill="black"/>
+<path id="Subtract" d="M9.98811 45.4795L19.1013 54.5927L19.1013 62.8785C19.1013 65.3951 17.0612 67.4351 14.5447 67.4351C12.0282 67.4351 9.98811 65.3951 9.98811 62.8785L9.98811 45.4795Z" fill="#9178D9"/>
+</g>
+<defs>
+<path id="stroke0_0_7" d="M22.6255 32.3219V63.028C22.6255 66.2144 20.7805 68.9692 18.1011 70.2848V76.2809H10.9898V70.2848C8.30989 68.9694 6.46438 66.2147 6.46438 63.028V32.3219H22.6255Z"/>
+</defs>
+</svg>
