@@ -1,5 +1,5 @@
 // Vercel Edge Function to fetch user location
-export default async function handler(request) {
+export async function GET() {
   const ipApiUrl = "https://ipapi.co/json/";
 
   try {

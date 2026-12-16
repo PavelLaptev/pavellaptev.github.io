@@ -4,12 +4,22 @@
   // replaces the current home page.
   import Intro from "./Intro.svelte";
   import FigmaPlugins from "./FigmaPlugins.svelte";
+  import PetProjects from "./PetProjects.svelte";
+  import TopLinks from "./TopLinks.svelte";
+  import ArticlesTimeline from "./ArticlesTimeline.svelte";
+  import DigestList from "./DigestList.svelte";
+  import Subscribe from "./Subscribe.svelte";
 </script>
 
 <div class="redesign">
+  <TopLinks />
   <main>
     <Intro />
+    <ArticlesTimeline />
     <FigmaPlugins />
+    <PetProjects />
+    <DigestList />
+    <Subscribe />
   </main>
 </div>
 
@@ -35,13 +45,17 @@
   .redesign {
     --r-bg: #1e1e1e;
     --r-text: #fff;
+    /* titles are set in Whyte Book; everything else in Inter */
+    --r-font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Helvetica Neue", sans-serif;
     --r-font-display: "Whyte", -apple-system, BlinkMacSystemFont, "Segoe UI",
       "Helvetica Neue", sans-serif;
 
+    position: relative;
     min-height: 100vh;
     background: var(--r-bg);
     color: var(--r-text);
-    padding: 118px 24px 120px;
+    padding: 83px 24px 120px; /* the duck starts 83px down, as in the design */
     /* the plugin pile spreads out past the column on hover */
     overflow-x: clip;
   }
