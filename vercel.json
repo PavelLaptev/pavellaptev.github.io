@@ -11,6 +11,14 @@
     "api/subscribe.js": {
       "memory": 128,
       "maxDuration": 10
+    },
+    "api/confirm.js": {
+      "memory": 128,
+      "maxDuration": 10
+    },
+    "api/unsubscribe.js": {
+      "memory": 128,
+      "maxDuration": 10
     }
   },
   "rewrites": [
@@ -25,6 +33,14 @@
     {
       "source": "/api/subscribe",
       "destination": "/api/subscribe.js"
+    },
+    {
+      "source": "/api/confirm",
+      "destination": "/api/confirm.js"
+    },
+    {
+      "source": "/api/unsubscribe",
+      "destination": "/api/unsubscribe.js"
     }
   ]
 }
