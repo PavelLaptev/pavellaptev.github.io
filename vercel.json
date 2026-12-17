@@ -41,6 +41,179 @@
     {
       "source": "/api/unsubscribe",
       "destination": "/api/unsubscribe.js"
+    },
+    {
+      "source": "/ascii-editor/:path*",
+      "destination": "https://pavellaptev.github.io/ascii-editor/:path*"
+    },
+    {
+      "source": "/brutalist-buildings/:path*",
+      "destination": "https://pavellaptev.github.io/brutalist-buildings/:path*"
+    },
+    {
+      "source": "/context-cursor/:path*",
+      "destination": "https://pavellaptev.github.io/context-cursor/:path*"
+    },
+    {
+      "source": "/css-houdini-squircle/:path*",
+      "destination": "https://pavellaptev.github.io/css-houdini-squircle/:path*"
+    },
+    {
+      "source": "/dariedu/:path*",
+      "destination": "https://pavellaptev.github.io/dariedu/:path*"
+    },
+    {
+      "source": "/farbtonmacher/:path*",
+      "destination": "https://pavellaptev.github.io/farbtonmacher/:path*"
+    },
+    {
+      "source": "/figma-stat/:path*",
+      "destination": "https://pavellaptev.github.io/figma-stat/:path*"
+    },
+    {
+      "source": "/Fliege-mono/:path*",
+      "destination": "https://pavellaptev.github.io/Fliege-mono/:path*"
+    },
+    {
+      "source": "/FramerAR/:path*",
+      "destination": "https://pavellaptev.github.io/FramerAR/:path*"
+    },
+    {
+      "source": "/get-figma-stat/:path*",
+      "destination": "https://pavellaptev.github.io/get-figma-stat/:path*"
+    },
+    {
+      "source": "/JSON-from-Figma/:path*",
+      "destination": "https://pavellaptev.github.io/JSON-from-Figma/:path*"
+    },
+    {
+      "source": "/JSON-to-Figma/:path*",
+      "destination": "https://pavellaptev.github.io/JSON-to-Figma/:path*"
+    },
+    {
+      "source": "/kinetik-typography-three-js/:path*",
+      "destination": "https://pavellaptev.github.io/kinetik-typography-three-js/:path*"
+    },
+    {
+      "source": "/markdown-theme-shell/:path*",
+      "destination": "https://pavellaptev.github.io/markdown-theme-shell/:path*"
+    },
+    {
+      "source": "/patchtab/:path*",
+      "destination": "https://pavellaptev.github.io/patchtab/:path*"
+    },
+    {
+      "source": "/tiny-flexbox-grid-system/:path*",
+      "destination": "https://pavellaptev.github.io/tiny-flexbox-grid-system/:path*"
+    },
+    {
+      "source": "/warp-svg/:path*",
+      "destination": "https://pavellaptev.github.io/warp-svg/:path*"
+    },
+    {
+      "source": "/web-dark-ages/:path*",
+      "destination": "https://pavellaptev.github.io/web-dark-ages/:path*"
+    },
+    {
+      "source": "/wunderzin/:path*",
+      "destination": "https://pavellaptev.github.io/wunderzin/:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ascii-editor",
+      "destination": "/ascii-editor/",
+      "permanent": true
+    },
+    {
+      "source": "/brutalist-buildings",
+      "destination": "/brutalist-buildings/",
+      "permanent": true
+    },
+    {
+      "source": "/context-cursor",
+      "destination": "/context-cursor/",
+      "permanent": true
+    },
+    {
+      "source": "/css-houdini-squircle",
+      "destination": "/css-houdini-squircle/",
+      "permanent": true
+    },
+    {
+      "source": "/dariedu",
+      "destination": "/dariedu/",
+      "permanent": true
+    },
+    {
+      "source": "/farbtonmacher",
+      "destination": "/farbtonmacher/",
+      "permanent": true
+    },
+    {
+      "source": "/figma-stat",
+      "destination": "/figma-stat/",
+      "permanent": true
+    },
+    {
+      "source": "/Fliege-mono",
+      "destination": "/Fliege-mono/",
+      "permanent": true
+    },
+    {
+      "source": "/FramerAR",
+      "destination": "/FramerAR/",
+      "permanent": true
+    },
+    {
+      "source": "/get-figma-stat",
+      "destination": "/get-figma-stat/",
+      "permanent": true
+    },
+    {
+      "source": "/JSON-from-Figma",
+      "destination": "/JSON-from-Figma/",
+      "permanent": true
+    },
+    {
+      "source": "/JSON-to-Figma",
+      "destination": "/JSON-to-Figma/",
+      "permanent": true
+    },
+    {
+      "source": "/kinetik-typography-three-js",
+      "destination": "/kinetik-typography-three-js/",
+      "permanent": true
+    },
+    {
+      "source": "/markdown-theme-shell",
+      "destination": "/markdown-theme-shell/",
+      "permanent": true
+    },
+    {
+      "source": "/patchtab",
+      "destination": "/patchtab/",
+      "permanent": true
+    },
+    {
+      "source": "/tiny-flexbox-grid-system",
+      "destination": "/tiny-flexbox-grid-system/",
+      "permanent": true
+    },
+    {
+      "source": "/warp-svg",
+      "destination": "/warp-svg/",
+      "permanent": true
+    },
+    {
+      "source": "/web-dark-ages",
+      "destination": "/web-dark-ages/",
+      "permanent": true
+    },
+    {
+      "source": "/wunderzin",
+      "destination": "/wunderzin/",
+      "permanent": true
     }
   ]
 }
