@@ -61,7 +61,7 @@
     berlinBrutalism: P({
       title: "Berlin Brutalism",
       text: "3D models of Berlin's brutalist buildings",
-      url: "https://pavellaptev.github.io/berlin-brutalism",
+      url: "https://pavellaptev.me/berlin-brutalism/",
       thumb: BerlinThumb,
       category: "history",
     }),

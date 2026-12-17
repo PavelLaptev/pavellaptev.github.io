@@ -117,6 +117,10 @@
     {
       "source": "/wunderzin/(.*)",
       "destination": "https://pavellaptev.github.io/wunderzin/$1"
+    },
+    {
+      "source": "/berlin-brutalism/(.*)",
+      "destination": "https://berlin-brutalism.pages.dev/$1"
     }
   ],
   "redirects": [
@@ -213,6 +217,11 @@
     {
       "source": "/wunderzin",
       "destination": "/wunderzin/",
+      "permanent": true
+    },
+    {
+      "source": "/berlin-brutalism",
+      "destination": "/berlin-brutalism/",
       "permanent": true
     }
   ]
