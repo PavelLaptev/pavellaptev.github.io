@@ -43,80 +43,80 @@
       "destination": "/api/unsubscribe.js"
     },
     {
-      "source": "/ascii-editor/:path*",
-      "destination": "https://pavellaptev.github.io/ascii-editor/:path*"
+      "source": "/ascii-editor/(.*)",
+      "destination": "https://pavellaptev.github.io/ascii-editor/$1"
     },
     {
-      "source": "/brutalist-buildings/:path*",
-      "destination": "https://pavellaptev.github.io/brutalist-buildings/:path*"
+      "source": "/brutalist-buildings/(.*)",
+      "destination": "https://pavellaptev.github.io/brutalist-buildings/$1"
     },
     {
-      "source": "/context-cursor/:path*",
-      "destination": "https://pavellaptev.github.io/context-cursor/:path*"
+      "source": "/context-cursor/(.*)",
+      "destination": "https://pavellaptev.github.io/context-cursor/$1"
     },
     {
-      "source": "/css-houdini-squircle/:path*",
-      "destination": "https://pavellaptev.github.io/css-houdini-squircle/:path*"
+      "source": "/css-houdini-squircle/(.*)",
+      "destination": "https://pavellaptev.github.io/css-houdini-squircle/$1"
     },
     {
-      "source": "/dariedu/:path*",
-      "destination": "https://pavellaptev.github.io/dariedu/:path*"
+      "source": "/dariedu/(.*)",
+      "destination": "https://pavellaptev.github.io/dariedu/$1"
     },
     {
-      "source": "/farbtonmacher/:path*",
-      "destination": "https://pavellaptev.github.io/farbtonmacher/:path*"
+      "source": "/farbtonmacher/(.*)",
+      "destination": "https://pavellaptev.github.io/farbtonmacher/$1"
     },
     {
-      "source": "/figma-stat/:path*",
-      "destination": "https://pavellaptev.github.io/figma-stat/:path*"
+      "source": "/figma-stat/(.*)",
+      "destination": "https://pavellaptev.github.io/figma-stat/$1"
     },
     {
-      "source": "/Fliege-mono/:path*",
-      "destination": "https://pavellaptev.github.io/Fliege-mono/:path*"
+      "source": "/Fliege-mono/(.*)",
+      "destination": "https://pavellaptev.github.io/Fliege-mono/$1"
     },
     {
-      "source": "/FramerAR/:path*",
-      "destination": "https://pavellaptev.github.io/FramerAR/:path*"
+      "source": "/FramerAR/(.*)",
+      "destination": "https://pavellaptev.github.io/FramerAR/$1"
     },
     {
-      "source": "/get-figma-stat/:path*",
-      "destination": "https://pavellaptev.github.io/get-figma-stat/:path*"
+      "source": "/get-figma-stat/(.*)",
+      "destination": "https://pavellaptev.github.io/get-figma-stat/$1"
     },
     {
-      "source": "/JSON-from-Figma/:path*",
-      "destination": "https://pavellaptev.github.io/JSON-from-Figma/:path*"
+      "source": "/JSON-from-Figma/(.*)",
+      "destination": "https://pavellaptev.github.io/JSON-from-Figma/$1"
     },
     {
-      "source": "/JSON-to-Figma/:path*",
-      "destination": "https://pavellaptev.github.io/JSON-to-Figma/:path*"
+      "source": "/JSON-to-Figma/(.*)",
+      "destination": "https://pavellaptev.github.io/JSON-to-Figma/$1"
     },
     {
-      "source": "/kinetik-typography-three-js/:path*",
-      "destination": "https://pavellaptev.github.io/kinetik-typography-three-js/:path*"
+      "source": "/kinetik-typography-three-js/(.*)",
+      "destination": "https://pavellaptev.github.io/kinetik-typography-three-js/$1"
     },
     {
-      "source": "/markdown-theme-shell/:path*",
-      "destination": "https://pavellaptev.github.io/markdown-theme-shell/:path*"
+      "source": "/markdown-theme-shell/(.*)",
+      "destination": "https://pavellaptev.github.io/markdown-theme-shell/$1"
     },
     {
-      "source": "/patchtab/:path*",
-      "destination": "https://pavellaptev.github.io/patchtab/:path*"
+      "source": "/patchtab/(.*)",
+      "destination": "https://pavellaptev.github.io/patchtab/$1"
     },
     {
-      "source": "/tiny-flexbox-grid-system/:path*",
-      "destination": "https://pavellaptev.github.io/tiny-flexbox-grid-system/:path*"
+      "source": "/tiny-flexbox-grid-system/(.*)",
+      "destination": "https://pavellaptev.github.io/tiny-flexbox-grid-system/$1"
     },
     {
-      "source": "/warp-svg/:path*",
-      "destination": "https://pavellaptev.github.io/warp-svg/:path*"
+      "source": "/warp-svg/(.*)",
+      "destination": "https://pavellaptev.github.io/warp-svg/$1"
     },
     {
-      "source": "/web-dark-ages/:path*",
-      "destination": "https://pavellaptev.github.io/web-dark-ages/:path*"
+      "source": "/web-dark-ages/(.*)",
+      "destination": "https://pavellaptev.github.io/web-dark-ages/$1"
     },
     {
-      "source": "/wunderzin/:path*",
-      "destination": "https://pavellaptev.github.io/wunderzin/:path*"
+      "source": "/wunderzin/(.*)",
+      "destination": "https://pavellaptev.github.io/wunderzin/$1"
     }
   ],
   "redirects": [
